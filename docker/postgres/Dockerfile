@@ -18,4 +18,7 @@ CMD ["postgres", \
      "-c", "ssl_cert_file=/var/lib/postgresql/certs/server.crt", \
      "-c", "ssl_key_file=/var/lib/postgresql/certs/server.key", \
      "-c", "password_encryption=scram-sha-256", \
-     "-c", "hba_file=/etc/postgresql/pg_hba.conf"]
+     "-c", "hba_file=/etc/postgresql/pg_hba.conf", \
+     "-c", "log_connections=on", \
+     "-c", "log_disconnections=on", \
+     "-c", "log_line_prefix=%m [%p] %h "]

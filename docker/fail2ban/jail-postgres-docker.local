@@ -1,0 +1,16 @@
+# ignoreip: LAN/docker, the router (hairpin NAT shows up as 192.168.31.1) and
+# BeamUp's egress IP — a mistyped secret there must not lock production out.
+[postgres-docker]
+enabled   = true
+filter    = postgres-docker
+backend   = auto
+logpath   = /var/lib/docker/containers/*/*-json.log
+maxretry  = 5
+findtime  = 10m
+bantime   = 24h
+bantime.increment = true
+bantime.maxtime   = 4w
+ignoreip  = 127.0.0.1/8 ::1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 5.199.173.130
+# Published docker ports bypass INPUT; bans must go in DOCKER-USER.
+port      = 5432
+banaction = iptables-multiport[chain=DOCKER-USER]
